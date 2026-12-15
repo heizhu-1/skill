@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>限根栽培柑橘水肥梯度试验的标准化复现与统计可视化 · 柑橘水肥试验标准化分析</title>
+  <style>
+    :root{
+      --ink:#17221a; --ink-2:#435447; --ink-3:#75857a;
+      --line:#d8e4da; --line-strong:#17221a;
+      --bg:#fbfcfa; --panel:#ffffff;
+      --accent:#2e7d32; --accent-soft:#edf6ee;
+      --warn-bg:#fff8e8; --warn-line:#f0d9a8; --warn-ink:#5c4711;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Han Serif SC","Noto Serif SC","Songti SC",Georgia,serif;font-size:16.5px;line-height:1.85;-webkit-font-smoothing:antialiased}
+    .wrap{max-width:920px;margin:0 auto;padding:56px 28px 96px}
+    header.top{border-bottom:2.5px solid var(--line-strong);padding-bottom:22px;margin-bottom:8px}
+    .kicker{font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;font-weight:600}
+    h1{font-size:29px;line-height:1.42;margin:0 0 16px;font-weight:700;letter-spacing:.01em}
+    .meta{font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;font-size:13.5px;color:var(--ink-3);line-height:2}
+    .meta b{color:var(--ink-2);font-weight:600}
+    .abstract{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);padding:22px 24px;margin:30px 0 34px;font-size:15px;line-height:1.95;color:var(--ink-2)}
+    .abstract .lab{font-family:system-ui,sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--accent);display:block;margin-bottom:8px}
+    .abstract p{margin:0 0 10px}.abstract p:last-child{margin-bottom:0}
+    .abstract .kw{font-family:system-ui,sans-serif;font-size:13px;color:var(--ink-3);margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+    .warn,.note{font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;font-size:14px;line-height:1.8;padding:14px 18px;margin:22px 0;border-radius:0 4px 4px 0}
+    .warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-left:3px solid #d99b1e;color:var(--warn-ink)}
+    .warn b{color:#8a6a10}.note{background:var(--accent-soft);border-left:3px solid var(--accent);color:#1d3f28}
+    h2{font-size:21px;margin:52px 0 16px;padding-bottom:8px;font-weight:700;border-bottom:1px solid var(--line-strong)}
+    h2 .num{color:var(--accent);margin-right:10px;font-family:system-ui,sans-serif;font-size:18px}
+    h3{font-size:17.5px;margin:32px 0 10px;font-weight:600}
+    p{margin:0 0 14px}.tbl-wrap{overflow-x:auto;margin:20px 0 8px}
+    table.threeline{border-collapse:collapse;width:100%;background:var(--panel);font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;font-size:13.5px}
+    table.threeline caption{caption-side:top;text-align:left;font-size:13.5px;color:var(--ink-2);padding-bottom:8px}
+    table.threeline caption b{color:var(--ink);font-weight:700}
+    table.threeline th{border-top:1.6px solid var(--line-strong);border-bottom:1px solid var(--line-strong);padding:8px 10px;text-align:center;font-weight:600;white-space:nowrap}
+    table.threeline td{padding:7px 10px;text-align:center;border-bottom:1px solid #edf1ee;font-variant-numeric:tabular-nums}
+    table.threeline tbody tr:last-child td{border-bottom:1.6px solid var(--line-strong)}
+    table.threeline td.l,table.threeline th.l{text-align:left}
+    table.threeline tbody tr:hover{background:#f6faf6}.sig{color:#b3261e;font-weight:600}.ns{color:var(--ink-3)}
+    figure{margin:26px 0 30px;text-align:center}
+    figure img{max-width:100%;height:auto;border:1px solid var(--line);background:#fff;padding:6px;border-radius:3px}
+    figcaption{font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;font-size:13px;color:var(--ink-2);margin-top:10px;line-height:1.7;text-align:left}
+    figcaption b{color:var(--ink);font-weight:600}
+    ol.concl{padding-left:22px;margin:16px 0}ol.concl li{margin-bottom:14px;padding-left:4px}ol.concl li::marker{color:var(--accent);font-weight:700}
+    pre{background:#1d2820;color:#e8f1e9;padding:16px 18px;border-radius:5px;overflow-x:auto;font-size:12.5px;line-height:1.7;margin:18px 0;font-family:"Cascadia Code","SF Mono",Consolas,monospace}
+    code.inl{font-family:"Cascadia Code",Consolas,monospace;font-size:13px;background:#e9f2ea;padding:1.5px 6px;border-radius:3px;color:#244431}
+    .flow{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+    .flow .step{flex:1 1 155px;background:var(--panel);border:1px solid var(--line);border-top:2.5px solid var(--accent);padding:12px 14px;border-radius:0 0 4px 4px;font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;font-size:13px;line-height:1.65}
+    .flow .step b{display:block;color:var(--accent);font-size:12px;letter-spacing:.06em;margin-bottom:4px}
+    footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;font-size:13px;color:var(--ink-3);line-height:1.9}
+    footer a{color:var(--accent);text-decoration:none;border-bottom:1px solid #b9d7bf}
+    @media(max-width:640px){.wrap{padding:36px 18px 64px}h1{font-size:23px}h2{font-size:19px}body{font-size:15.5px}table.threeline{font-size:12.5px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="kicker">AI4S · 柑橘水肥试验数据分析与可复现工作流</div>
+    <h1>限根栽培柑橘水肥梯度试验的标准化复现与统计可视化</h1>
+    <div class="meta">
+      <b>项目</b>　柑橘水肥示例数据复现 &nbsp;|&nbsp; <b>技能</b>　<code class="inl">citrus-water-fertilizer-analysis</code> v1.0.0<br>
+      <b>数据</b>　内置模拟试验数据（20 个观测 × 4 个水肥处理 × 5 个生物学重复）<br>
+      <b>运行环境</b>　Python 3.12 · pandas · SciPy 1.18 · Matplotlib 3.11 &nbsp;|&nbsp; <b>日期</b>　2026-12-15
+    </div>
+  </header>
+
+  <div class="abstract">
+    <span class="lab">摘　要</span>
+    <p>本文使用自建 Skill <b>citrus-water-fertilizer-analysis</b>，对限根栽培柑橘水肥梯度示例数据进行标准化复现。数据包含 W60F60、W60F100、W100F60、W100F100 四个处理，每个处理 5 个生物学重复，共 20 个观测。</p><p>结果显示：裂果率在四个处理间差异显著（F = 289.19，P &lt; 0.001）；W60F60 均值最高（33.32%），W100F100 均值最低（15.08%），多重比较结果为四个互不共享字母的组。果皮厚度、可溶性固形物、果皮钙和单果重也均呈显著处理差异。裂果率与水肥梯度的多元线性模型 R² = 0.9812，调整 R² = 0.9790，水分梯度系数 -0.2862，肥料梯度系数 -0.1697。</p>
+    <p class="kw"><b>关键词</b>　柑橘；限根栽培；水肥梯度；裂果率；果皮钙；方差分析；相关性；回归；可复现工作流</p>
+  </div>
+
+  <div class="warn"><b>数据性质声明（必须保留）</b>　<b>本文使用 Skill 内置的模拟试验数据，仅用于验证分析流程和图表功能，不代表真实田间试验结论。</b>正式研究应替换为国家或课题组实际采样数据，并按相同流程重新运行。</div>
+
+  <h2><span class="num">1</span>研究背景与任务定义</h2>
+  <p>限根栽培条件下，水分和肥料梯度会同时影响果实裂果风险和果皮、品质等生理指标。若没有统一的清洗、统计与复现规范，不同批次数据容易出现重复样本重复计入、方差假设误判、只挑显著指标或把相关误写为因果等问题。</p>
+  <div class="note"><b>输入：</b>按模板整理的 CSV/TSV/XLSX 原始数据，包含样本编号、处理或水肥梯度、生物学重复、裂果率和生理指标。<br><b>输出：</b>清洗审计、统计表、600 dpi PNG 与 SVG/PDF 图、分析报告和可复现代码。<br><b>边界：</b>观察性相关和回归不能自动证明水肥措施导致裂果率变化；异常值默认仅标记。</div>
+
+  <h2><span class="num">2</span>Skill 的五阶段工作流</h2>
+  <p>Skill 以五阶段固定顺序组织，一次运行即生成可审计结果。</p>
+  <div class="flow">
+    <div class="step"><b>阶段 1</b>输入与规则校验<br>识别处理与梯度、中英文列名、缺失与越界值</div>
+    <div class="step"><b>阶段 2</b>数据清洗与留痕<br>完全重复、ID 冲突、MAD/IQR 异常值留痕</div>
+    <div class="step"><b>阶段 3</b>统计推断<br>ANOVA/Welch、Tukey/Games-Howell、相关与回归</div>
+    <div class="step"><b>阶段 4</b>论文级绘图<br>柱状图、热力图、拟合图自动显著性标记</div>
+    <div class="step"><b>阶段 5</b>导出与结论<br>统计表、报告、复现代码与 SHA-256 清单</div>
+  </div>
+
+  <h2><span class="num">3</span>数据质量与清洗结果</h2>
+  内置示例共 20 条记录，清理后仍为 20 条；未发现完全重复记录、同 sample_id 冲突或异常标记。结果表还单独保存逐列缺失、越界和异常值证据，确保任何清洗决定可追溯。
+  <div class="tbl-wrap">
+    <table class="threeline">
+      <caption><b>表 1</b>　示例数据校验与清洗概况</caption>
+      <thead><tr><th class="l">校验项目</th><th class="">结果</th><th class="l">说明</th></tr></thead><tbody><tr><td class="l">原始记录数</td><td class="">20</td><td class="l">4 个水肥处理 × 5 个生物学重复</td></tr><tr><td class="l">清理后记录数</td><td class="">20</td><td class="l">未发现完全重复或同 ID 冲突</td></tr><tr><td class="l">最终分析记录数</td><td class="">20</td><td class="l">全部进入统计</td></tr><tr><td class="l">排除记录数</td><td class="">0</td><td class="l">详见 excluded_rows.csv</td></tr><tr><td class="l">标记异常值</td><td class="">0</td><td class="l">默认只标记，不自动删除</td></tr><tr><td class="l">启用删除异常值</td><td class="">否</td><td class="l">分析数据与清理后数据一致</td></tr></tbody>
+    </table>
+  </div>
+  <p>注：异常值采用处理 × 指标组内 MAD 稳健 Z 或 IQR 规则，默认只标记不删除。</p>
+
+  <h2><span class="num">4</span>分组方差分析与多重比较</h2>
+  五个指标均通过 Levene 检查并采用经典单因素 ANOVA（P 均 &lt; 0.001）。裂果率多重比较：W60F60 均值 33.32%（字母 a）、W60F100 均值 26.88%（字母 b）、W100F60 均值 22.22%（字母 c）、W100F100 均值 15.08%（字母 d）。Tukey HSD 显示四组两两差异均显著（校正 P &lt; 0.001）。
+  <div class="tbl-wrap">
+    <table class="threeline">
+      <caption><b>表 2</b>　各指标分组方差分析结果（n = 20）</caption>
+      <thead><tr><th class="l">指标</th><th class="">组数</th><th class="">n</th><th class="l">方法</th><th class="">F</th><th class="">P</th><th class="">显著</th></tr></thead><tbody><tr><td class="l">裂果率 (%)</td><td class="">4</td><td class="">20</td><td class="l">One-way ANOVA</td><td class="">289.186</td><td class="">&lt;0.001</td><td class="">是</td></tr><tr><td class="l">果皮厚度 (mm)</td><td class="">4</td><td class="">20</td><td class="l">One-way ANOVA</td><td class="">136.675</td><td class="">&lt;0.001</td><td class="">是</td></tr><tr><td class="l">可溶性固形物 (°Brix)</td><td class="">4</td><td class="">20</td><td class="l">One-way ANOVA</td><td class="">60.517</td><td class="">&lt;0.001</td><td class="">是</td></tr><tr><td class="l">果皮钙含量 (mg/g)</td><td class="">4</td><td class="">20</td><td class="l">One-way ANOVA</td><td class="">129.768</td><td class="">&lt;0.001</td><td class="">是</td></tr><tr><td class="l">果实单果重 (g)</td><td class="">4</td><td class="">20</td><td class="l">One-way ANOVA</td><td class="">56.813</td><td class="">&lt;0.001</td><td class="">是</td></tr></tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="figures/01_cracking_rate_bar.png" alt="裂果率柱状对比图">
+    <figcaption><b>图 1</b>　不同水肥处理的裂果率均值 ± SE、原始散点和 Tukey HSD 紧凑字母；字母不同表示差异显著。</figcaption>
+  </figure>
+
+  <h2><span class="num">5</span>指标相关性分析</h2>
+  Pearson 与 Spearman 相关结果方向一致，可溶性固形物 (°Brix) 与 果实单果重 (g)：Pearson r = 0.9988（P &lt;0.001），Spearman rho = 0.9996；果皮厚度 (mm) 与 果皮钙含量 (mg/g)：Pearson r = 0.9977（P &lt;0.001），Spearman rho = 0.9985；可溶性固形物 (°Brix) 与 果皮钙含量 (mg/g)：Pearson r = 0.9957（P &lt;0.001），Spearman rho = 0.9962；裂果率 (%) 与 果皮钙含量 (mg/g)：Pearson r = -0.9948（P &lt;0.001），Spearman rho = -0.9955；果皮钙含量 (mg/g) 与 果实单果重 (g)：Pearson r = 0.9948（P &lt;0.001），Spearman rho = 0.9974。示例数据中裂果率与多个生理指标高度相关，但这些结果来自模拟数据，不能解释为农艺机制。
+  <figure>
+    <img src="figures/02_correlation_heatmap.png" alt="指标相关性热力图">
+    <figcaption><b>图 2</b>　裂果率与生理指标的 Pearson 相关热力图；*、**、*** 分别对应 P&lt;0.05、0.01、0.001。</figcaption>
+  </figure>
+
+  <h2><span class="num">6</span>裂果率水肥梯度回归</h2>
+  主模型为 cracking_rate_pct ~ water_level + fertilizer_level，n = 20，R² = 0.9812，调整 R² = 0.9790，RMSE = 0.9210，整体 P &lt;0.001。在该示例梯度范围内，水分与肥料编码升高均与裂果率下降相关。
+  <div class="tbl-wrap">
+    <table class="threeline">
+      <caption><b>表 3</b>　裂果率多元线性回归系数与 95% 置信区间</caption>
+      <thead><tr><th class="l">模型项</th><th class="">估计值</th><th class="">标准误</th><th class="l">95% CI</th><th class="">P</th></tr></thead><tbody><tr><td class="l">Intercept</td><td class="">60.85500</td><td class="">1.28318</td><td class="l">58.14772 – 63.56228</td><td class="">&lt;0.001</td></tr><tr><td class="l">water_level</td><td class="">-0.28625</td><td class="">0.01117</td><td class="l">-0.30981 – -0.26269</td><td class="">&lt;0.001</td></tr><tr><td class="l">fertilizer_level</td><td class="">-0.16975</td><td class="">0.01117</td><td class="l">-0.19331 – -0.14619</td><td class="">&lt;0.001</td></tr></tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="figures/03_cracking_rate_regression_fit.png" alt="裂果率回归拟合图">
+    <figcaption><b>图 3</b>　裂果率对水分梯度的单变量线性拟合、95% 置信带及方程；仅作关系展示。</figcaption>
+  </figure>
+  <figure>
+    <img src="figures/04_cracking_rate_observed_vs_predicted.png" alt="裂果率观测值与模型预测值">
+    <figcaption><b>图 4</b>　主回归模型观测值与预测值及 1:1 参考线；R² = 0.981，RMSE = 0.921。</figcaption>
+  </figure>
+
+  <h2><span class="num">7</span>基于现有方法的研究结论</h2>
+  <ol class="concl"><li><b>裂果率处理差异显著。</b>ANOVA F = 289.19，P &lt; 0.001；W60F60 均值最高（33.32%），W100F100 均值最低（15.08%），Tukey HSD 校正后四组两两差异全部显著。</li><li><b>多个生理指标与裂果率呈相反方向。</b>可溶性固形物、果皮钙、果皮厚度和单果重均随处理显著变化，且与裂果率呈强负相关（|r| &gt; 0.98），与裂果率在低水低肥处理最高的结果一致。</li><li><b>水肥梯度对裂果率具有较高拟合度。</b>多元线性模型 R² = 0.9812，水和肥料梯度主效应均为负，但这是模拟数据上的统计关系，不能外推为真实因果结论。</li><li><b>结果可复现。</b>输入快照、有效配置、脚本、依赖和 SHA-256 清单一并输出。</li></ol>
+
+  <h2><span class="num">8</span>限制与可复现信息</h2>
+  <p>本页示例为模拟数据，未包含真实田间噪声、批次效应和试验误差；结论只用于展示 Skill 能力。真实试验还需考虑品种、树龄、根域体积、采样时期和随机区组设计。</p>
+  <div class="note">完整运行目录包含 analysis_report.md、data_quality_summary.json、tables/、figures/、reproducible_code/ 与 reproducibility_manifest.json；输入 SHA-256 为 f132accdbeea7c09d1984cae8031f7dfab56342a12d164858a09083e2550da21。</div>
+
+  <footer>本报告由个人 Skill <code class="inl">citrus-water-fertilizer-analysis</code> 生成。示例数据仅用于功能验证；正式试验请替换为真实原始数据并重新运行。</footer>
+</div>
+</body>
+</html>

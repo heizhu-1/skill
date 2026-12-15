@@ -1,0 +1,5 @@
+interface:
+  display_name: "柑橘水肥试验标准化分析"
+  short_description: "一键完成柑橘水肥试验数据校验、统计分析与论文级绘图"
+  default_prompt: "使用 $citrus-water-fertilizer-analysis 处理我上传的柑橘水肥试验原始数据，完成数据校验、统计分析和图表导出。"
+  brand_color: "#2E7D32"

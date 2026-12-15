@@ -1,0 +1,13 @@
+﻿column,label,raw_nonmissing,raw_missing,invalid_numeric,out_of_range,missing_pct_raw,valid_after_cleaning,valid_in_analysis
+sample_id,sample id,20,0,0,0,0.0,20,20
+biological_replicate,biological replicate,20,0,0,0,0.0,20,20
+block,block,20,0,0,0,0.0,20,20
+treatment,treatment,20,0,0,0,0.0,20,20
+note,note,20,0,0,0,0.0,20,20
+water_level,水分梯度,20,0,0,0,0.0,20,20
+fertilizer_level,肥料梯度,20,0,0,0,0.0,20,20
+cracking_rate_pct,裂果率 (%),20,0,0,0,0.0,20,20
+peel_thickness_mm,果皮厚度 (mm),20,0,0,0,0.0,20,20
+soluble_solids_brix,可溶性固形物 (°Brix),20,0,0,0,0.0,20,20
+peel_calcium_mg_g,果皮钙含量 (mg/g),20,0,0,0,0.0,20,20
+fruit_weight_g,果实单果重 (g),20,0,0,0,0.0,20,20

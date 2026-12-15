@@ -1,0 +1,30 @@
+{
+  "alpha": 0.05,
+  "dpi": 600,
+  "formats": ["png", "svg", "pdf"],
+  "language": "zh",
+  "error_bar": "se",
+  "outlier_threshold": 3.5,
+  "remove_outliers": false,
+  "regression_model": "auto",
+  "fit_plot_degree": "auto",
+  "primary_predictor": null,
+  "treatment_order": [],
+  "palette": [
+    "#4477AA",
+    "#EE6677",
+    "#228833",
+    "#CCBB44",
+    "#66CCEE",
+    "#AA3377",
+    "#BBBBBB"
+  ],
+  "figure_titles": {
+    "cracking_rate_bar": "不同水肥处理的裂果率比较",
+    "correlation_heatmap": "裂果率与生理指标相关性",
+    "regression_fit": "裂果率回归拟合",
+    "observed_vs_predicted": "裂果率观测值与模型预测值"
+  },
+  "y_limits": null,
+  "heatmap_cmap": "RdBu_r"
+}
